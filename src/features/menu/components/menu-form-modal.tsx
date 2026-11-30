@@ -14,6 +14,7 @@ const emptyMenu: MenuInput = {
   price: 0,
   categoryId: '',
   isAvailable: true,
+  minPackageLevel: null,
 }
 
 interface MenuFormModalProps {
@@ -82,6 +83,17 @@ export function MenuFormModal({ menu, onClose }: MenuFormModalProps) {
                 value: category.id,
                 label: category.name,
               }))}
+            />
+          )}
+        </FormField>
+        <FormField control={control} name="minPackageLevel" label="ระดับแพ็กขั้นต่ำ">
+          {(field) => (
+            <InputNumber
+              {...field}
+              min={1}
+              precision={0}
+              placeholder="เว้นว่าง = สั่งแยก"
+              className="w-full"
             />
           )}
         </FormField>
