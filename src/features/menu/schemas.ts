@@ -17,6 +17,11 @@ export const menuItemSchema = z.object({
   categoryId: z.string().min(1, { error: 'กรุณาเลือกหมวดหมู่' }),
   category: z.string(),
   isAvailable: z.boolean(),
+  minPackageLevel: z
+    .number()
+    .int({ error: 'ระดับแพ็กต้องเป็นจำนวนเต็ม' })
+    .positive({ error: 'ระดับแพ็กต้องมากกว่า 0' })
+    .nullable(),
 })
 
 export const menuListSchema = z.array(menuItemSchema)

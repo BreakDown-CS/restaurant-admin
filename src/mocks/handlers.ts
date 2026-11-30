@@ -49,6 +49,7 @@ const menus: MenuItem[] = [
     categoryId: riceCategory.id,
     category: riceCategory.name,
     isAvailable: true,
+    minPackageLevel: 1,
   },
   {
     id: crypto.randomUUID(),
@@ -57,6 +58,7 @@ const menus: MenuItem[] = [
     categoryId: soupCategory.id,
     category: soupCategory.name,
     isAvailable: true,
+    minPackageLevel: 1,
   },
   {
     id: crypto.randomUUID(),
@@ -65,6 +67,7 @@ const menus: MenuItem[] = [
     categoryId: saladCategory.id,
     category: saladCategory.name,
     isAvailable: false,
+    minPackageLevel: 2,
   },
   {
     id: crypto.randomUUID(),
@@ -73,6 +76,7 @@ const menus: MenuItem[] = [
     categoryId: drinkCategory.id,
     category: drinkCategory.name,
     isAvailable: true,
+    minPackageLevel: null,
   },
 ]
 

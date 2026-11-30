@@ -7,6 +7,7 @@ const validMenu: MenuInput = {
   price: 60,
   categoryId: '0190b9e0-0000-7000-8000-000000000001',
   isAvailable: true,
+  minPackageLevel: null,
 }
 
 describe('menuInputSchema', () => {
@@ -68,5 +69,28 @@ describe('menuInputSchema text', () => {
     const result = menuInputSchema.safeParse({ ...validMenu, categoryId: '' })
 
     expect(result.error?.issues[0]?.message).toBe('กรุณาเลือกหมวดหมู่')
+  })
+})
+
+describe('menuInputSchema minPackageLevel', () => {
+  it.each([null, 1, 2])('accepts %s', (minPackageLevel) => {
+    const result = menuInputSchema.safeParse({ ...validMenu, minPackageLevel })
+
+    expect(result.data?.minPackageLevel).toBe(minPackageLevel)
+  })
+
+  it.each([0, -1])('rejects %s', (minPackageLevel) => {
+    const result = menuInputSchema.safeParse({ ...validMenu, minPackageLevel })
+
+    expect(result.error?.issues[0]?.message).toBe('ระดับแพ็กต้องมากกว่า 0')
+  })
+
+  it('rejects a level that is not a whole number', () => {
+    const result = menuInputSchema.safeParse({
+      ...validMenu,
+      minPackageLevel: 1.5,
+    })
+
+    expect(result.error?.issues[0]?.message).toBe('ระดับแพ็กต้องเป็นจำนวนเต็ม')
   })
 })
