@@ -1,3 +1,4 @@
+import { StyleProvider } from '@ant-design/cssinjs'
 import { Outlet, createRootRouteWithContext } from '@tanstack/react-router'
 import type { QueryClient } from '@tanstack/react-query'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
@@ -20,13 +21,15 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 function RootComponent() {
   return (
     <>
-      <ConfigProvider locale={thTH}>
-        <AntApp>
-          <AdminLayout>
-            <Outlet />
-          </AdminLayout>
-        </AntApp>
-      </ConfigProvider>
+      <StyleProvider layer>
+        <ConfigProvider locale={thTH}>
+          <AntApp>
+            <AdminLayout>
+              <Outlet />
+            </AdminLayout>
+          </AntApp>
+        </ConfigProvider>
+      </StyleProvider>
       <TanStackDevtools
         config={{
           position: 'bottom-right',
