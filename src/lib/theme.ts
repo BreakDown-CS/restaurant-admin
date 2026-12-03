@@ -12,6 +12,7 @@ export const adminTheme: ThemeConfig = {
   components: {
     Layout: {
       bodyBg: '#FFFFFF',
+      headerBg: '#FFFFFF',
       siderBg: brand,
       triggerBg: brandDark,
     },
