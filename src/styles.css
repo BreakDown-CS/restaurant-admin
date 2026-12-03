@@ -1,5 +1,10 @@
 @layer theme, base, antd, components, utilities;
 @import 'tailwindcss';
+@import '@fontsource-variable/noto-sans-thai';
+
+@theme {
+  --font-sans: 'Noto Sans Thai Variable', sans-serif;
+}
 
 html,
 body,

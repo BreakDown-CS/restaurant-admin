@@ -6,6 +6,7 @@ import { TanStackDevtools } from '@tanstack/react-devtools'
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools'
 import { App as AntApp, ConfigProvider } from 'antd'
 import { AdminLayout } from '@/components/layout/admin-layout'
+import { adminTheme } from '@/lib/theme'
 import thTH from 'antd/locale/th_TH'
 
 import '@/styles.css'
@@ -22,7 +23,7 @@ function RootComponent() {
   return (
     <>
       <StyleProvider layer>
-        <ConfigProvider locale={thTH}>
+        <ConfigProvider locale={thTH} theme={adminTheme}>
           <AntApp>
             <AdminLayout>
               <Outlet />
